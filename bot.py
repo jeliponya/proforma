@@ -49,7 +49,7 @@ FIRMALAR = {
     "ÖZŞANLI": {
         "unvan": "ÖZŞANLI YEMEK TEM.İNŞ.GIDA SANAYİ VE TİC. LTD. ŞTİ.",
         "adres": "Mezopotamya Mah. 613/4.Sk Piya Konsept A Blok No:1 Kayapınar/Diyarbakır",
-        "vd": "Gökalp V.D.", "vkn": "",
+        "vd": "Gökalp V.D.", "vkn": "6620142649",
         "iban": "TR54 0020 3000 3200 0495 0002 81", "banka": "ALBARAKA TÜRK",
     },
 }
