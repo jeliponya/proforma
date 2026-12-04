@@ -41,8 +41,8 @@ FIRMALAR = {
         "iban": "TR85 0001 0016 2280 7028 9450 02", "banka": "T.C. ZİRAAT BANKASI",
     },
     "UNAT": {
-        "unvan": "UNAT KARDEŞLER TURİZM İNŞ.OTO.GIDA SAN.TİC.LTD.ŞTİ.",
-        "adres": "Diyarbakır",
+        "unvan": "UNAT KARDEŞLER TURZ. İNŞ.OTOM.GIDA.SAN.TİC.LTD.ŞTİ",
+        "adres": "Bağcılar Mah. Yenihal Cad. O Blok No:2KB 21090 Bağlar/Diyarbakır",
         "vd": "Gökalp V.D.", "vkn": "6080536444",
         "iban": "TR08 0001 0014 6772 6511 7450 01", "banka": "T.C. ZİRAAT BANKASI",
     },
