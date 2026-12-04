@@ -66,9 +66,18 @@ URUNLER = [
     {"ad": "PİLİÇ KALÇALI BUT", "fiyat": 85},
 ]
 
-def dagilim_hesapla(toplam):
-    kac = 4 if toplam > 3_000_000 else 3 if toplam > 1_000_000 else 2
-    karisik = random.sample(URUNLER, kac)
+FIRMA_URUNLER = {
+    "UNAT": [{"ad": "DK PİLİÇ (1900-2600gr)", "fiyat": 95}],
+}
+
+def dagilim_hesapla(toplam, satici_key=None):
+    urun_listesi = FIRMA_URUNLER.get(satici_key, URUNLER)
+    if len(urun_listesi) == 1:
+        u = urun_listesi[0]
+        return [{"urun": u["ad"], "birimFiyat": u["fiyat"],
+                 "toplamTutar": toplam, "miktar": toplam / u["fiyat"]}]
+    kac = min(4 if toplam > 3_000_000 else 3 if toplam > 1_000_000 else 2, len(urun_listesi))
+    karisik = random.sample(urun_listesi, kac)
     weights = [random.uniform(0.4, 1.0) for _ in karisik]
     w_sum = sum(weights)
     kalemler, kalan = [], toplam
@@ -93,7 +102,7 @@ def fmt_kg(n):
 def html_olustur(satici_key, alici_key, toplam):
     S = FIRMALAR[satici_key]
     A = FIRMALAR[alici_key]
-    kalemler = dagilim_hesapla(toplam)
+    kalemler = dagilim_hesapla(toplam, satici_key)
     tarih = datetime.now().strftime("%d.%m.%Y")
 
     rows = ""
