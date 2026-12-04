@@ -40,6 +40,12 @@ FIRMALAR = {
         "vd": "Beyazıt V.D.", "vkn": "1630406928",
         "iban": "TR85 0001 0016 2280 7028 9450 02", "banka": "T.C. ZİRAAT BANKASI",
     },
+    "UNAT": {
+        "unvan": "UNAT KARDEŞLER TURİZM İNŞ.OTO.GIDA SAN.TİC.LTD.ŞTİ.",
+        "adres": "Diyarbakır",
+        "vd": "Gökalp V.D.", "vkn": "6080536444",
+        "iban": "TR08 0001 0014 6772 6511 7450 01", "banka": "T.C. ZİRAAT BANKASI",
+    },
 }
 
 FIRMA_ALIAS = {
@@ -48,6 +54,7 @@ FIRMA_ALIAS = {
     "ÖZERTEK": "ÖZERTEK", "OZERTEK": "ÖZERTEK",
     "KARAKOÇ": "KARAKOÇ", "KARAKOC": "KARAKOÇ",
     "ALBAYRAK": "ALBAYRAK",
+    "UNAT": "UNAT",
 }
 
 URUNLER = [
@@ -256,7 +263,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "👋 *Proforma Fatura Botu*\n\n"
         "Kullanım:\n`ertek ulteda 4350000`\n`özertek karakoç 2500000`\n\n"
-        "*Firmalar:* ERTEK · ULTEDA · ÖZERTEK · KARAKOÇ · ALBAYRAK",
+        "*Firmalar:* ERTEK · ULTEDA · ÖZERTEK · KARAKOÇ · ALBAYRAK · UNAT",
         parse_mode="Markdown"
     )
 
