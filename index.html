@@ -541,6 +541,12 @@ const FIRMALAR = {
     adres:'Mesihpaşa mah Mesihpaşa cd hotel malkoç no:47 içkapı:104 Fatih/İSTANBUL',
     vd:'Beyazıt V.D.', vkn:'1630406928',
     iban:'TR85 0001 0016 2280 7028 9450 02', banka:'T.C. ZİRAAT BANKASI'
+  },
+  UNAT: {
+    ad:'UNAT', unvan:'UNAT KARDEŞLER TURZ. İNŞ.OTOM.GIDA.SAN.TİC.LTD.ŞTİ',
+    adres:'Bağcılar Mah. Yenihal Cad. O Blok No:2KB 21090 Bağlar/Diyarbakır',
+    vd:'Gökalp V.D.', vkn:'6080536444',
+    iban:'TR08 0001 0014 6772 6511 7450 01', banka:'T.C. ZİRAAT BANKASI'
   }
 };
 
@@ -552,6 +558,10 @@ const URUNLER = [
   { ad:'PİLİÇ SIRTSIZ ÜST BUT', fiyat:130 },
   { ad:'PİLİÇ KALÇALI BUT', fiyat:85 }
 ];
+
+const FIRMA_URUNLER = {
+  UNAT: [{ ad:'DK PİLİÇ (1900-2600gr)', fiyat:95 }]
+};
 
 let satici = null, alici = null;
 
@@ -590,9 +600,14 @@ function parseTutar() {
   return parseInt(tutarInp.value.replace(/\./g,'').replace(/,/g,'')) || 0;
 }
 
-function dagilimHesapla(toplam) {
-  const kac = toplam > 3000000 ? 4 : toplam > 1000000 ? 3 : 2;
-  const karisik = [...URUNLER].sort(() => Math.random() - 0.5).slice(0, kac);
+function dagilimHesapla(toplam, saticiKey) {
+  const urunListesi = (FIRMA_URUNLER[saticiKey] || URUNLER);
+  if (urunListesi.length === 1) {
+    const u = urunListesi[0];
+    return [{ urun: u.ad, birimFiyat: u.fiyat, toplamTutar: toplam, miktar: toplam / u.fiyat }];
+  }
+  const kac = Math.min(toplam > 3000000 ? 4 : toplam > 1000000 ? 3 : 2, urunListesi.length);
+  const karisik = [...urunListesi].sort(() => Math.random() - 0.5).slice(0, kac);
   const weights = karisik.map(() => Math.random() * 0.6 + 0.4);
   const wSum = weights.reduce((a,b) => a+b, 0);
   let kalemler = [], kalan = toplam;
@@ -621,7 +636,7 @@ function generateProforma() {
   if (satici === alici) { showErr('Satıcı ve alıcı aynı olamaz.'); return; }
   const tutar = parseTutar();
   if (tutar < 10000) { showErr('Geçerli bir tutar girin (min. 10.000 TL).'); return; }
-  renderProforma(dagilimHesapla(tutar), tutar);
+  renderProforma(dagilimHesapla(tutar, satici), tutar);
 }
 
 function showErr(msg) {
