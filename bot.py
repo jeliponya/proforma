@@ -46,6 +46,12 @@ FIRMALAR = {
         "vd": "Gökalp V.D.", "vkn": "6080536444",
         "iban": "TR08 0001 0014 6772 6511 7450 01", "banka": "T.C. ZİRAAT BANKASI",
     },
+    "ÖZŞANLI": {
+        "unvan": "ÖZŞANLI YEMEK TEM.İNŞ.GIDA SANAYİ VE TİC. LTD. ŞTİ.",
+        "adres": "Mezopotamya Mah. 613/4.Sk Piya Konsept A Blok No:1 Kayapınar/Diyarbakır",
+        "vd": "Gökalp V.D.", "vkn": "",
+        "iban": "TR54 0020 3000 3200 0495 0002 81", "banka": "ALBARAKA TÜRK",
+    },
 }
 
 FIRMA_ALIAS = {
@@ -55,6 +61,7 @@ FIRMA_ALIAS = {
     "KARAKOÇ": "KARAKOÇ", "KARAKOC": "KARAKOÇ",
     "ALBAYRAK": "ALBAYRAK",
     "UNAT": "UNAT",
+    "ÖZŞANLI": "ÖZŞANLI", "OZSANLI": "ÖZŞANLI", "OZŞANLI": "ÖZŞANLI",
 }
 
 URUNLER = [
