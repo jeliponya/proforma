@@ -82,6 +82,7 @@ URUNLER = [
 
 FIRMA_URUNLER = {
     "UNAT": [{"ad": "DK PİLİÇ (1900-2600gr)", "fiyat": 95}],
+    "HASAGRO": [{"ad": "DOND. ENFESİM POŞETLİ BÜTÜN ANAÇ TAVUK", "fiyat": 65}],
 }
 
 def dagilim_hesapla(toplam, satici_key=None):
