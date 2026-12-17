@@ -46,6 +46,12 @@ FIRMALAR = {
         "vd": "Gökalp V.D.", "vkn": "6080536444",
         "iban": "TR08 0001 0014 6772 6511 7450 01", "banka": "T.C. ZİRAAT BANKASI",
     },
+    "HASAGRO": {
+        "unvan": "HAS AGRO YEM TARIM ÜRN. SAN.TİC.A.Ş.",
+        "adres": "Balkan Mah. Hasanağa Cad. No:8/1 16240 Nilüfer/Bursa",
+        "vd": "Çekirge V.D.", "vkn": "4581308000",
+        "iban": "TR46 0001 0020 4792 0709 9450 02", "banka": "T.C. ZİRAAT BANKASI",
+    },
     "ÖZŞANLI": {
         "unvan": "ÖZŞANLI YEMEK TEMİZLİK OTOMASYON GIDA SANAYİ VE TİCARET LİMİTED ŞİRKETİ",
         "adres": "Mezopotamya Mah. 613/4 Sok. Pia Concept Sitesi A Blok No:4A Kayapınar/Diyarbakır",
@@ -61,6 +67,7 @@ FIRMA_ALIAS = {
     "KARAKOÇ": "KARAKOÇ", "KARAKOC": "KARAKOÇ",
     "ALBAYRAK": "ALBAYRAK",
     "UNAT": "UNAT",
+    "HASAGRO": "HASAGRO", "HAS AGRO": "HASAGRO",
     "ÖZŞANLI": "ÖZŞANLI", "OZSANLI": "ÖZŞANLI", "OZŞANLI": "ÖZŞANLI",
 }
 
